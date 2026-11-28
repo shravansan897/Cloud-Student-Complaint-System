@@ -1,0 +1,16 @@
+{
+  "requestContext": {
+    "http": {
+      "method": "PUT"
+    },
+    "authorizer": {
+      "jwt": {
+        "claims": {
+          "sub": "test-admin-001",
+          "cognito:groups": ["Admins"]
+        }
+      }
+    }
+  },
+  "body": "{\"complaint_id\":\"9917bbbf-2d0d-4978-a4b3-05c014bbd75c\",\"status\":\"In Progress\"}"
+}

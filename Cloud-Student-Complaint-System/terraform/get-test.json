@@ -1,0 +1,15 @@
+{
+  "requestContext": {
+    "http": {
+      "method": "GET"
+    },
+    "authorizer": {
+      "jwt": {
+        "claims": {
+          "sub": "test-student-001",
+          "cognito:groups": ["Students"]
+        }
+      }
+    }
+  }
+}
