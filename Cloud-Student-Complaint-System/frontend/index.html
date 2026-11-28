@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1224">
+
+    <meta name="description"
+        content="A secure cloud-based student complaint and request management portal.">
+
+    <title>CampusResolve | Student Complaint Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="./style.css?v=20261026-admin-v1">
+ 
+    <script src="./app.js?v=20261026-admin-v1" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- GLOBAL NOTIFICATION SYSTEM -->
+    <!-- ============================= -->
+
+    <div
+        id="toast-container"
+        class="toast-container"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- LOGIN SCREEN -->
+    <!-- ============================= -->
+
+    <section id="login-screen" class="login-screen">
+
+        <div class="login-visual">
+
+            <div class="visual-grid"></div>
+
+            <div class="visual-content">
+
+                <div class="login-brand">
+
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <span>CampusResolve</span>
+
+                </div>
+
+                <div class="visual-copy">
+
+                    <div class="eyebrow">
+                        <span class="pulse-dot"></span>
+                        SMART CAMPUS PLATFORM
+                    </div>
+
+                    <h1>
+                        A better campus
+                        <span>starts with your voice.</span>
+                    </h1>
+
+                    <p>
+                        A modern platform connecting students and
+                        college administration through transparent,
+                        efficient complaint and request management.
+                    </p>
+
+                </div>
+
+                <div class="visual-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <strong>Secure Cloud Infrastructure</strong>
+                        <p>Powered by AWS Serverless Architecture</p>
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    © 2026 CampusResolve
+                    <span>Built for a better student experience.</span>
+                </div>
+
+            </div>
+
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+
+        </div>
+
+
+        <div class="login-panel">
+
+            <div class="login-box">
+
+                <div class="mobile-brand">
+                    <i class="fa-solid fa-layer-group"></i>
+                    CampusResolve
+                </div>
+
+                <div class="login-heading">
+
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <h2>Welcome back</h2>
+
+                    <p>
+                        Sign in to access your campus portal.
+                    </p>
+
+                </div>
+
+
+                <form id="login-form">
+
+                    <div class="form-group">
+
+                        <label for="login-email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="login-email"
+                                placeholder="Enter your email address"
+                                autocomplete="username"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <div class="label-row">
+                            <label for="login-password">
+                                Password
+                            </label>
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="login-password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="toggle-password"
+                                aria-label="Show password">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary login-submit"
+                        id="login-button">
+
+                        <span>Sign In</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="login-divider">
+                    <span>SECURE AUTHENTICATION</span>
+                </div>
+
+
+                <div class="security-message">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        Your account is protected by Amazon Cognito.
+                    </span>
+
+                </div>
+
+
+                <div class="login-bottom">
+
+                    <p>
+                        Student Complaint & Request Management System
+                    </p>
+
+                    <strong>
+                        New Arts, Commerce and Science College
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ============================= -->
+    <!-- MAIN APPLICATION -->
+    <!-- ============================= -->
+
+    <div id="application" class="application hidden">
+
+
+        <!-- SIDEBAR -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <strong>CampusResolve</strong>
+                    <small>STUDENT SERVICES</small>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-content">
+
+                <div class="navigation-label">
+                    WORKSPACE
+                </div>
+
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+
+                    <button
+                        class="nav-item active"
+                        data-page="dashboard">
+
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+
+                    </button>
+
+
+                    <button
+                        class="nav-item student-only"
+                        data-page="new-complaint">
+
+                        <i class="fa-solid fa-square-plus"></i>
+                        <span>New Complaint</span>
+
+                    </button>
+
+
+                    <button
+                        class="nav-item student-only"
+                        data-page="my-complaints">
+
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>My Complaints</span>
+
+                    </button>
+
+
+                    <button
+                        class="nav-item admin-only hidden"
+                        data-page="manage-complaints">
+
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Manage Complaints</span>
+
+                    </button>
+
+                </nav>
+
+
+                <div class="navigation-label second-label">
+                    GENERAL
+                </div>
+
+
+                <nav class="sidebar-nav">
+
+                    <button
+                        class="nav-item"
+                        data-page="about">
+
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>About Platform</span>
+
+                    </button>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                    <h4>Cloud Powered</h4>
+
+                    <p>
+                        Secure and scalable complaint management
+                        using AWS serverless services.
+                    </p>
+
+                </div>
+
+
+                <button id="sidebar-logout" class="logout-button">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    Sign Out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-wrapper">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        id="mobile-menu-button"
+                        class="icon-button mobile-menu"
+                        aria-label="Open navigation">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <strong id="breadcrumb-current">Dashboard</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="connection-badge">
+                        <span class="connection-dot"></span>
+                        AWS Connected
+                    </div>
+
+
+                    <div class="topbar-profile">
+
+                        <div class="avatar" id="topbar-avatar">
+                            U
+                        </div>
+
+                        <div class="profile-details">
+                            <strong id="topbar-username">User</strong>
+                            <small id="topbar-role">Student</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- PAGE CONTENT -->
+
+            <main class="content-area">
+
+
+                <!-- ============================= -->
+                <!-- DASHBOARD PAGE -->
+                <!-- ============================= -->
+
+                <section
+                    id="page-dashboard"
+                    class="page active-page">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <div class="page-eyebrow">
+                                YOUR WORKSPACE
+                            </div>
+
+                            <h1 id="dashboard-greeting">
+                                Welcome back!
+                            </h1>
+
+                            <p id="dashboard-subtitle">
+                                Here's what's happening with your requests.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary student-only"
+                            data-page="new-complaint">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            New Complaint
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- STUDENT DASHBOARD -->
+
+                    <div id="student-dashboard">
+
+                        <div class="welcome-banner">
+
+                            <div class="banner-content">
+
+                                <span class="banner-tag">
+                                    STUDENT PORTAL
+                                </span>
+
+                                <h2>
+                                    Your concerns matter.
+                                    <br>
+                                    We're here to help.
+                                </h2>
+
+                                <p>
+                                    Submit complaints, track progress,
+                                    and stay informed every step of the way.
+                                </p>
+
+                                <button
+                                    class="btn btn-white"
+                                    data-page="new-complaint">
+
+                                    Submit a Request
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="banner-decoration">
+
+                                <i class="fa-solid fa-comments"></i>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="stats-grid">
+
+                            <div class="stat-card">
+
+                                <div class="stat-top">
+
+                                    <span>Total Complaints</span>
+
+                                    <div class="stat-icon blue">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                    </div>
+
+                                </div>
+
+                                <strong id="total-count">0</strong>
+
+                                <p>All submitted requests</p>
+
+                            </div>
+
+
+                            <div class="stat-card">
+
+                                <div class="stat-top">
+
+                                    <span>Pending</span>
+
+                                    <div class="stat-icon amber">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+
+                                </div>
+
+                                <strong id="pending-count">0</strong>
+
+                                <p>Awaiting review</p>
+
+                            </div>
+
+
+                            <div class="stat-card">
+
+                                <div class="stat-top">
+
+                                    <span>In Progress</span>
+
+                                    <div class="stat-icon purple">
+                                        <i class="fa-solid fa-spinner"></i>
+                                    </div>
+
+                                </div>
+
+                                <strong id="progress-count">0</strong>
+
+                                <p>Currently being handled</p>
+
+                            </div>
+
+
+                            <div class="stat-card">
+
+                                <div class="stat-top">
+
+                                    <span>Completed</span>
+
+                                    <div class="stat-icon green">
+                                        <i class="fa-solid fa-check-double"></i>
+                                    </div>
+
+                                </div>
+
+                                <strong id="completed-count">0</strong>
+
+                                <p>Successfully resolved</p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="section-card">
+
+                            <div class="section-card-header">
+
+                                <div>
+                                    <h3>Recent Complaints</h3>
+                                    <p>Your latest submitted requests</p>
+                                </div>
+
+                                <button
+                                    class="text-button"
+                                    data-page="my-complaints">
+
+                                    View All
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                id="recent-complaints"
+                                class="complaints-container">
+
+                                <div class="loading-state">
+                                    Loading your complaints...
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ADMIN DASHBOARD -->
+
+                    <div id="admin-dashboard" class="hidden">
+
+                        <div class="welcome-banner admin-banner">
+
+                            <div class="banner-content">
+
+                                <span class="banner-tag">
+                                    ADMINISTRATION PORTAL
+                                </span>
+
+                                <h2>
+                                    Manage requests.
+                                    <br>
+                                    Improve campus life.
+                                </h2>
+
+                                <p>
+                                    Review complaint IDs and update request
+                                    statuses through the secure administration API.
+                                </p>
+
+                                <button
+                                    class="btn btn-white"
+                                    data-page="manage-complaints">
+
+                                    Manage Requests
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="banner-decoration">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="admin-info-grid">
+
+                            <div class="information-card">
+
+                                <div class="information-icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+
+                                <h3>Role-Based Access</h3>
+
+                                <p>
+                                    Administrator permissions are verified
+                                    by Amazon Cognito and AWS Lambda.
+                                </p>
+
+                            </div>
+
+
+                            <div class="information-card">
+
+                                <div class="information-icon">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+
+                                <h3>Live Status Updates</h3>
+
+                                <p>
+                                    Approved changes are saved directly
+                                    in Amazon DynamoDB.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- NEW COMPLAINT PAGE -->
+                <!-- ============================= -->
+
+                <section
+                    id="page-new-complaint"
+                    class="page hidden">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <div class="page-eyebrow">
+                                STUDENT SERVICES
+                            </div>
+
+                            <h1>Submit New Complaint</h1>
+
+                            <p>
+                                Tell us about your concern so the
+                                administration can take appropriate action.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-layout">
+
+                        <div class="section-card complaint-form-card">
+
+                            <div class="form-header">
+
+                                <div class="form-header-icon">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Complaint Details</h3>
+                                    <p>Provide accurate information below.</p>
+                                </div>
+
+                            </div>
+
+
+                            <form id="complaint-form">
+
+                                <div class="form-group">
+
+                                    <label for="complaint-title">
+                                        Complaint Title
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="complaint-title"
+                                        maxlength="100"
+                                        placeholder="e.g. Library Wi-Fi Not Working"
+                                        required>
+
+                                    <small>
+                                        Give your complaint a clear,
+                                        descriptive title.
+                                    </small>
+
+                                </div>
+
+
+
+                                <div class="form-group">
+
+                                    <label for="complaint-category">
+                                        Category
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select
+                                        id="complaint-category"
+                                        required>
+
+                                        <option value="">
+                                            Select a category
+                                        </option>
+
+                                        <option value="Infrastructure">
+                                            Infrastructure
+                                        </option>
+
+                                        <option value="Academic">
+                                            Academic
+                                        </option>
+
+                                        <option value="Library">
+                                            Library
+                                        </option>
+
+                                        <option value="IT & Technology">
+                                            IT & Technology
+                                        </option>
+
+                                        <option value="Cleanliness">
+                                            Cleanliness
+                                        </option>
+
+                                        <option value="Administrative">
+                                            Administrative
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+
+                                <div class="form-group">
+
+                                    <label for="complaint-description">
+                                        Description
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <textarea
+                                        id="complaint-description"
+                                        rows="7"
+                                        maxlength="2000"
+                                        placeholder="Describe the issue, where it occurred, and any relevant details..."
+                                        required></textarea>
+
+                                    <div class="textarea-footer">
+
+                                        <span>
+                                            Please provide sufficient details.
+                                        </span>
+
+                                        <span id="character-counter">
+                                            0 / 2000
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="form-actions">
+
+                                    <button
+                                        type="reset"
+                                        class="btn btn-outline">
+
+                                        Reset Form
+
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        id="submit-complaint-button"
+                                        class="btn btn-primary">
+
+                                        <i class="fa-solid fa-paper-plane"></i>
+
+                                        Submit Complaint
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+
+                        <div class="form-sidebar">
+
+                            <div class="tips-card">
+
+                                <div class="tips-icon">
+
+                                    <i class="fa-regular fa-lightbulb"></i>
+
+                                </div>
+
+                                <h3>Before you submit</h3>
+
+                                <p>
+                                    Help us understand your concern
+                                    more clearly.
+                                </p>
+
+                                <ul>
+
+                                    <li>
+                                        <i class="fa-solid fa-check"></i>
+                                        Use a clear complaint title.
+                                    </li>
+
+                                    <li>
+                                        <i class="fa-solid fa-check"></i>
+                                        Select the appropriate category.
+                                    </li>
+
+                                    <li>
+                                        <i class="fa-solid fa-check"></i>
+                                        Explain the issue in detail.
+                                    </li>
+
+                                    <li>
+                                        <i class="fa-solid fa-check"></i>
+                                        Avoid submitting duplicate requests.
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+                            <div class="privacy-card">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                <div>
+
+                                    <strong>Secure Submission</strong>
+
+                                    <p>
+                                        Your complaint is associated
+                                        with your authenticated student account.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- MY COMPLAINTS PAGE -->
+                <!-- ============================= -->
+
+                <section
+                    id="page-my-complaints"
+                    class="page hidden">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <div class="page-eyebrow">
+                                COMPLAINT TRACKING
+                            </div>
+
+                            <h1>My Complaints</h1>
+
+                            <p>
+                                Track the progress of all your
+                                submitted complaints and requests.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            data-page="new-complaint">
+
+                            <i class="fa-solid fa-plus"></i>
+                            New Complaint
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="section-card">
+
+                        <div class="section-card-header">
+
+                            <div>
+                                <h3>Complaint History</h3>
+                                <p>Live information from your account</p>
+                            </div>
+
+                            <button
+                                id="refresh-complaints"
+                                class="btn btn-outline btn-small">
+
+                                <i class="fa-solid fa-rotate"></i>
+
+                                Refresh
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="all-complaints" class="complaints-container">
+
+                            <div class="loading-state">
+                                Loading complaints...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- ADMIN MANAGEMENT PAGE -->
+                <!-- ============================= -->
+
+                <section
+                    id="page-manage-complaints"
+                    class="page hidden">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <div class="page-eyebrow">
+                                ADMINISTRATION
+                            </div>
+
+                            <h1>Manage Complaints</h1>
+
+                            <p>
+                                Update the status of student complaints
+                                using their unique complaint IDs.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-layout">
+
+                        <div class="section-card complaint-form-card">
+
+                            <div class="form-header">
+
+                                <div class="form-header-icon">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+
+                                <div>
+
+                                    <h3>Update Complaint Status</h3>
+
+                                    <p>
+                                        Changes are saved directly to DynamoDB.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <form id="admin-update-form">
+
+                                <div class="form-group">
+
+                                    <label for="admin-complaint-id">
+                                        Complaint ID
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="admin-complaint-id"
+                                        placeholder="Enter the complaint UUID"
+                                        required>
+
+                                    <small>
+                                        Enter the ID associated with
+                                        the student's submitted complaint.
+                                    </small>
+
+                                </div>
+
+
+
+                                <div class="form-group">
+
+                                    <label for="admin-status">
+                                        Update Status
+                                    </label>
+
+                                    <select id="admin-status" required>
+
+                                        <option value="">
+                                            Select new status
+                                        </option>
+
+                                        <option value="Pending">
+                                            Pending
+                                        </option>
+
+                                        <option value="In Progress">
+                                            In Progress
+                                        </option>
+
+                                        <option value="Approved">
+                                            Approved
+                                        </option>
+
+                                        <option value="Completed">
+                                            Completed
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+
+                                <button
+                                    type="submit"
+                                    id="admin-update-button"
+                                    class="btn btn-primary full-width">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Update Complaint
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+
+                        <div class="form-sidebar">
+
+                            <div class="tips-card">
+
+                                <div class="tips-icon">
+
+                                    <i class="fa-solid fa-circle-info"></i>
+
+                                </div>
+
+                                <h3>Management Guide</h3>
+
+                                <p>
+                                    Use the appropriate status
+                                    throughout the complaint lifecycle.
+                                </p>
+
+                                <div class="status-guide">
+
+                                    <span class="status-badge pending">
+                                        Pending
+                                    </span>
+
+                                    <span>Awaiting review</span>
+
+
+                                    <span class="status-badge progress">
+                                        In Progress
+                                    </span>
+
+                                    <span>Currently being handled</span>
+
+
+                                    <span class="status-badge approved">
+                                        Approved
+                                    </span>
+
+                                    <span>Request approved</span>
+
+
+                                    <span class="status-badge completed">
+                                        Completed
+                                    </span>
+
+                                    <span>Issue resolved</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        id="admin-update-result"
+                        class="section-card update-result hidden">
+
+                        <h3>Latest Update</h3>
+
+                        <div id="admin-result-content"></div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ========================================= -->
+<!-- ADMIN: ALL STUDENT COMPLAINTS -->
+<!-- ========================================= -->
+
+<section id="page-admin-complaints" class="page hidden">
+
+    <div class="page-heading">
+
+        <div>
+            <div class="page-eyebrow">
+                ADMINISTRATION / COMPLAINT MANAGEMENT
+            </div>
+
+            <h1>All Student Complaints</h1>
+
+            <p>
+                Review, search, filter and manage student requests
+                from one centralized dashboard.
+            </p>
+        </div>
+
+        <button
+            id="admin-refresh-button"
+            class="btn btn-outline">
+
+            <i class="fa-solid fa-rotate"></i>
+            Refresh Data
+        </button>
+
+    </div>
+
+
+    <!-- ADMIN STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Complaints</span>
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+            </div>
+
+            <strong id="admin-total-count">0</strong>
+            <p>All student requests</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Pending</span>
+                <div class="stat-icon amber">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+            </div>
+
+            <strong id="admin-pending-count">0</strong>
+            <p>Awaiting review</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>In Progress</span>
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-spinner"></i>
+                </div>
+            </div>
+
+            <strong id="admin-progress-count">0</strong>
+            <p>Currently being handled</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Completed</span>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+            </div>
+
+            <strong id="admin-completed-count">0</strong>
+            <p>Successfully resolved</p>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="section-card admin-table-card">
+
+        <div class="admin-table-toolbar">
+
+            <div class="admin-toolbar-heading">
+                <h3>Complaint Management</h3>
+                <p>
+                    Select a complaint to review and update its status.
+                </p>
+            </div>
+
+            <div class="admin-toolbar-actions">
+
+                <div class="admin-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="admin-search"
+                        placeholder="Search complaints..."
+                        aria-label="Search complaints">
+                </div>
+
+                <select
+                    id="admin-status-filter"
+                    aria-label="Filter complaints by status">
+
+                    <option value="All">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Completed">Completed</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLAINT TABLE -->
+
+        <div class="admin-table-scroll">
+
+            <table class="admin-complaints-table">
+
+                <thead>
+                    <tr>
+                        <th>Complaint</th>
+                        <th>Category</th>
+                        <th>Student ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-complaints-body">
+
+                    <tr>
+                        <td colspan="6" class="admin-table-message">
+                            Loading student complaints...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="admin-table-footer">
+
+            <span id="admin-results-count">
+                Showing 0 complaints
+            </span>
+
+            <span>
+                Live data from Amazon DynamoDB
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================= -->
+<!-- ADMIN: COMPLAINT DETAILS MODAL -->
+<!-- ========================================= -->
+
+<div
+    id="admin-complaint-modal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-modal-title">
+
+    <div class="complaint-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <div class="page-eyebrow">
+                    COMPLAINT DETAILS
+                </div>
+
+                <h2 id="admin-modal-title">
+                    Review Complaint
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                id="admin-modal-close"
+                class="modal-close"
+                aria-label="Close complaint details">
+
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div class="modal-field">
+                <label>Complaint Title</label>
+                <p id="modal-complaint-title"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Description</label>
+                <p id="modal-complaint-description"></p>
+            </div>
+
+            <div class="modal-details-grid">
+
+                <div class="modal-field">
+                    <label>Category</label>
+                    <p id="modal-complaint-category"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>Submission Date</label>
+                    <p id="modal-complaint-date"></p>
+                </div>
+
+            </div>
+
+            <div class="modal-field">
+                <label>Student ID</label>
+                <p id="modal-student-id" class="modal-identifier"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Complaint ID</label>
+                <p id="modal-complaint-id" class="modal-identifier"></p>
+            </div>
+
+            <div class="modal-field">
+
+                <label for="modal-status-select">
+                    Update Complaint Status
+                </label>
+
+                <select id="modal-status-select">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                id="admin-modal-cancel"
+                class="btn btn-outline">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                id="admin-modal-save"
+                class="btn btn-primary">
+
+                <i class="fa-solid fa-check"></i>
+                Save Changes
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="application-footer">
+
+                <span>
+                    © 2026 CampusResolve. All rights reserved.
+                </span>
+
+                <span>
+                    Powered by AWS Serverless Architecture
+                </span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+
+    <button
+        id="sidebar-overlay"
+        class="sidebar-overlay hidden"
+        aria-label="Close navigation">
+    </button>
+
+</body>
+
+</html>
